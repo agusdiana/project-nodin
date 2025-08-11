@@ -1,0 +1,13 @@
+# intruksi untuk hapus histori build agar fresh
+docker-compose down --volumes --remove-orphans
+docker system prune -a --volumes
+
+# build ulang dengann menghapuus cache
+docker-compose build --no-cache
+
+# jalankan countainer
+docker-compose up -d
+
+# melakkukan compose ulang container dengan dockerfile yang baru
+docker-compose up -d --force-recreate
+
